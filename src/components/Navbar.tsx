@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Wallet, Menu, X } from "lucide-react";
 import { useState } from "react";
-
+import { ConnectButton } from "@rainbow-me/rainbowkit";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [walletConnected, setWalletConnected] = useState(false);
@@ -19,7 +19,7 @@ const Navbar = () => {
   const navItems = ["Exchange", "Features", "AI Trading", "About"];
 
   return (
-    <motion.nav 
+    <motion.nav
       className="fixed top-0 w-full z-50 backdrop-blur-md bg-background/80 border-b border-border"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -28,12 +28,12 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <motion.div 
+          <motion.div
             className="flex items-center space-x-2"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <motion.div 
+            <motion.div
               className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center"
               animate={{
                 rotate: [0, 360],
@@ -44,9 +44,11 @@ const Navbar = () => {
                 ease: "linear",
               }}
             >
-              <span className="text-primary-foreground font-bold text-xl">V</span>
+              <span className="text-primary-foreground font-bold text-xl">
+                V
+              </span>
             </motion.div>
-            <motion.span 
+            <motion.span
               className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent"
               animate={{
                 backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
@@ -69,7 +71,7 @@ const Navbar = () => {
             {navItems.map((item, index) => (
               <motion.a
                 key={item}
-                href={`#${item.toLowerCase().replace(' ', '-')}`}
+                href={`#${item.toLowerCase().replace(" ", "-")}`}
                 className="text-muted-foreground hover:text-foreground transition-colors relative"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -113,14 +115,16 @@ const Navbar = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Button 
-                    variant="gradient" 
-                    onClick={connectWallet} 
+                  {/* <Button
+                    variant="gradient"
+                    onClick={connectWallet}
                     className="animate-pulse-glow"
                   >
                     <Wallet className="mr-2" />
                     Connect Wallet
-                  </Button>
+                  </Button> */}
+
+                  <ConnectButton />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -167,7 +171,7 @@ const Navbar = () => {
               exit={{ opacity: 0, height: 0 }}
               transition={{ type: "spring", stiffness: 100 }}
             >
-              <motion.div 
+              <motion.div
                 className="flex flex-col space-y-4"
                 initial="hidden"
                 animate="visible"
@@ -182,7 +186,7 @@ const Navbar = () => {
                 {navItems.map((item) => (
                   <motion.a
                     key={item}
-                    href={`#${item.toLowerCase().replace(' ', '-')}`}
+                    href={`#${item.toLowerCase().replace(" ", "-")}`}
                     className="text-muted-foreground hover:text-foreground transition-colors"
                     variants={{
                       hidden: { x: -20, opacity: 0 },
@@ -212,10 +216,15 @@ const Navbar = () => {
                       visible: { x: 0, opacity: 1 },
                     }}
                   >
-                    <Button variant="gradient" onClick={connectWallet} className="w-full">
+                    {/* <Button
+                      variant="gradient"
+                      onClick={connectWallet}
+                      className="w-full"
+                    >
                       <Wallet className="mr-2" />
                       Connect Wallet
-                    </Button>
+                    </Button> */}
+                    <ConnectButton />
                   </motion.div>
                 )}
               </motion.div>
