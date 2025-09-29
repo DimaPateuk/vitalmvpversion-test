@@ -12,15 +12,12 @@ require("dotenv").config();
 const app = express();
 const server = http.createServer(app);
 
-
 const corsOptions = {
   origin: "http://localhost:5173", // Vite default dev server
   methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
   credentials: true, // Enable credentials (cookies, HTTP authentication) cross-origin
   optionsSuccessStatus: 204, // Respond with a 204 status for preflight requests
 };
-
-
 
 // Middleware
 app.use(express.json());
@@ -36,6 +33,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/seller", sellerRoutes);
 
+console.log(process.env);
 const PORT = process.env.PORT || 5050;
 const io = socketIO(server, {
   cors: {
